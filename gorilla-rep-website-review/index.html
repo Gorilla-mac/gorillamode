@@ -792,8 +792,11 @@ html,body{overflow-x:clip}
 .hc .hlt{display:grid;place-items:center;color:#1e7b1e;font:800 13px Montserrat,sans-serif}
 @media(max-width:980px){.ha .cards{min-height:0;grid-auto-rows:220px}}
 @media(max-width:640px){.ha .cards{gap:10px;grid-auto-rows:190px}.ha .cards .hcb{padding:12px}.ha .cards .hcb b{font-size:13px}.ha .cards .hcb span{display:none}.ha .cards .hl{width:30px;height:30px}}
-.ha .vid{margin-top:28px}.hero.ha .vid+.cta{margin-top:24px}.hero.ha .cta+.gsnip{margin-top:18px}
-.phero .vid{margin-top:24px;max-width:640px}.phero .vid+.cta{margin-top:24px}.phero .cta+.gsnip{margin-top:18px}.phero .vid+.gsnip{margin-top:20px}
+.ha .vid{margin-top:28px}
+.phero .vid{margin-top:24px;max-width:640px}.phero .vid+.gsnip{margin-top:20px}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;margin-top:24px}
+.hero .act .cta,.phero .act .cta,.act .gsnip{margin-top:0}
+@media(max-width:600px){.hero .act .cta{width:100%}}
 .cpxh .vid{margin-top:24px;max-width:640px}
 @media(max-width:600px){.hero.ha h1{font-size:clamp(32px,9.7vw,44px)}}
 </style>
@@ -835,11 +838,13 @@ src="https://www.facebook.com/tr?id=529783617675727&ev=PageView&noscript=1"
     <div>
       <h1>More clients for <em>solar and trades businesses.</em></h1>
       <div class="vid"><div class="hv2"><video src="assets/founders-intro.mp4" poster="assets/founders-intro-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>
+      <div class="act">
       <div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See the proof</a></div>
       <a class="gsnip" href="#h-reviews">
         <span class="gl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 01-2 3v2.5h3.2c1.9-1.7 3-4.3 3-7.3z" fill="#4285f4"/><path d="M12 22c2.7 0 5-.9 6.6-2.4l-3.2-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3.1v2.6A10 10 0 0012 22z" fill="#34a853"/><path d="M6.4 14c-.2-.6-.3-1.3-.3-2s.1-1.4.3-2V7.4H3.1a10 10 0 000 9.2z" fill="#fbbc05"/><path d="M12 5.9c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 003.1 7.4L6.4 10c.8-2.3 3-4.1 5.6-4.1z" fill="#ea4335"/></svg></span>
         <span class="gt"><span class="gs"><b>5.0</b><span class="st" id="hstars"></span></span></span>
       </a>
+      </div>
     </div>
     <div class="side">
       <p class="k">Real client results <a href="#case-studies">See all case studies &rarr;</a></p>
@@ -1108,7 +1113,7 @@ const ctaStrip=(h,p)=>`<section class="band ctaS"><div class="wrap"><div><h2>${h
 const homeRow=id=>{const e=document.getElementById(id);return e?e.outerHTML.replace(` id="${id}"`,'').replace(/ id="[^"]*"/g,''):''};
 const gSnip=()=>{const g=document.querySelector('.hero .gsnip');return g?g.outerHTML.replace(' id="hstars"',''):''};
 const VIDEO=()=>`<div class="vid"><div class="hv2"><video src="assets/founders-intro.mp4" poster="assets/founders-intro-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>`;
-const pHero=(chip,h,lead,crumb,btns=true,extra='')=>`<section class="phero"><div class="wrap pv"><div>${crumb?`<a class="crumb" href="${crumb[0]}">&larr; ${crumb[1]}</a><br>`:''}<span class="chip">${chip}</span><h1>${h}</h1><p class="lead">${lead}</p>${VIDEO()}${btns?`<div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See our clients</a></div>`:''}${gSnip()}${extra}</div><div class="vscroll pvs" aria-label="Client case studies"><div class="vcol"><div class="vtrack pv1"></div></div><div class="vcol"><div class="vtrack down pv2"></div></div></div></div></section>`;
+const pHero=(chip,h,lead,crumb,btns=true,extra='')=>`<section class="phero"><div class="wrap pv"><div>${crumb?`<a class="crumb" href="${crumb[0]}">&larr; ${crumb[1]}</a><br>`:''}<span class="chip">${chip}</span><h1>${h}</h1><p class="lead">${lead}</p>${VIDEO()}${btns?`<div class="act"><div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See our clients</a></div>${gSnip()}</div>`:gSnip()}${extra}</div><div class="vscroll pvs" aria-label="Client case studies"><div class="vcol"><div class="vtrack pv1"></div></div><div class="vcol"><div class="vtrack down pv2"></div></div></div></div></section>`;
 
 /* ---------- home ---------- */
 const fillV=(el,list)=>{const h=list.map((c,k)=>vcard(c,k)).join('');el.innerHTML=h+`<div aria-hidden="true" style="display:contents">${h}</div>`};
