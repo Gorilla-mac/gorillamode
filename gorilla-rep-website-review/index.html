@@ -798,6 +798,9 @@ html,body{overflow-x:clip}
 .act>.cta,.act>.gsnip{margin:0!important}
 @media(max-width:600px){.hero .act .cta{width:100%}}
 .cpxh .vid{margin-top:24px;max-width:640px}
+.hv2 .vsnd{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:#228b22;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.4)}
+.hv2 .vsnd::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
+.hv2 .vsnd[hidden]{display:none}
 @media(max-width:600px){.hero.ha h1{font-size:clamp(32px,9.7vw,44px)}}
 </style>
 <!-- Meta Pixel Code -->
@@ -837,7 +840,7 @@ src="https://www.facebook.com/tr?id=529783617675727&ev=PageView&noscript=1"
   <div class="in">
     <div>
       <h1>More clients for <em>solar and trades businesses.</em></h1>
-      <div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>
+      <div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls muted autoplay playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video><button class="vsnd" type="button">Tap for sound</button></div></div>
       <div class="act">
       <div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See the proof</a></div>
       <a class="gsnip" href="#h-reviews">
@@ -1112,7 +1115,7 @@ const waysBlock=()=>`<div class="ways"><div><i>${phone.replace(/#4cb84c/g,'#ffff
 const ctaStrip=(h,p)=>`<section class="band ctaS"><div class="wrap"><div><h2>${h}</h2><p>${p}</p></div><a class="btn" href="#contact">Contact Us</a></div></section>`;
 const homeRow=id=>{const e=document.getElementById(id);return e?e.outerHTML.replace(` id="${id}"`,'').replace(/ id="[^"]*"/g,''):''};
 const gSnip=()=>{const g=document.querySelector('.hero .gsnip');return g?g.outerHTML.replace(' id="hstars"',''):''};
-const VIDEO=()=>`<div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>`;
+const VIDEO=()=>`<div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls muted autoplay playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video><button class="vsnd" type="button">Tap for sound</button></div></div>`;
 const pHero=(chip,h,lead,crumb,btns=true,extra='')=>`<section class="phero"><div class="wrap pv"><div>${crumb?`<a class="crumb" href="${crumb[0]}">&larr; ${crumb[1]}</a><br>`:''}<span class="chip">${chip}</span><h1>${h}</h1><p class="lead">${lead}</p>${VIDEO()}${btns?`<div class="act"><div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See our clients</a></div>${gSnip()}</div>`:gSnip()}${extra}</div><div class="vscroll pvs" aria-label="Client case studies"><div class="vcol"><div class="vtrack pv1"></div></div><div class="vcol"><div class="vtrack down pv2"></div></div></div></div></section>`;
 
 /* ---------- home ---------- */
@@ -1216,7 +1219,8 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
   else{const d=inds.find(x=>x.id===h);if(d){html=indPage(d);key='industries'}else{const e=Object.entries(CS).find(([,c])=>c.id===h);if(e){html=csPage(e[0],e[1]);key='case-studies'}}}}
  if(html){page.innerHTML=html;page.querySelectorAll('.pkw').forEach(r=>painShow(r,0));const sf=page.querySelector('.sol')?(c=>SOLAR.includes(c[0])):(()=>true);page.querySelectorAll('.pv1').forEach(e=>fillV(e,vOrder().filter((_,k)=>k%2===0).filter(sf)));page.querySelectorAll('.pv2').forEach(e=>fillV(e,vOrder().filter((_,k)=>k%2===1).filter(sf)));page.hidden=false;home.hidden=true;bindForm('c');window.scrollTo(0,0)}
  else{page.hidden=true;home.hidden=false;key='home';if(h&&h!=='home'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)}
- nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));};
+ nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));vids();};
+const vids=()=>document.querySelectorAll('.hv2 video').forEach(v=>{const b=v.parentNode.querySelector('.vsnd');if(!v.dataset.b){v.dataset.b=1;v.addEventListener('volumechange',()=>{if(b)b.hidden=!v.muted});if(b)b.addEventListener('click',()=>{v.muted=false;v.currentTime=0;v.play().catch(()=>{})})}if(v.closest('[hidden]'))v.pause();else{v.play().catch(()=>{})}});
 window.addEventListener('hashchange',route);route();
 }
 </script>
