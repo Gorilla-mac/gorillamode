@@ -837,7 +837,7 @@ src="https://www.facebook.com/tr?id=529783617675727&ev=PageView&noscript=1"
   <div class="in">
     <div>
       <h1>More clients for <em>solar and trades businesses.</em></h1>
-      <div class="vid"><div class="hv2"><video src="assets/founders-intro.mp4" poster="assets/founders-intro-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>
+      <div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>
       <div class="act">
       <div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See the proof</a></div>
       <a class="gsnip" href="#h-reviews">
@@ -1112,7 +1112,7 @@ const waysBlock=()=>`<div class="ways"><div><i>${phone.replace(/#4cb84c/g,'#ffff
 const ctaStrip=(h,p)=>`<section class="band ctaS"><div class="wrap"><div><h2>${h}</h2><p>${p}</p></div><a class="btn" href="#contact">Contact Us</a></div></section>`;
 const homeRow=id=>{const e=document.getElementById(id);return e?e.outerHTML.replace(` id="${id}"`,'').replace(/ id="[^"]*"/g,''):''};
 const gSnip=()=>{const g=document.querySelector('.hero .gsnip');return g?g.outerHTML.replace(' id="hstars"',''):''};
-const VIDEO=()=>`<div class="vid"><div class="hv2"><video src="assets/founders-intro.mp4" poster="assets/founders-intro-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>`;
+const VIDEO=()=>`<div class="vid"><div class="hv2"><video src="assets/founders-intro-v2.mp4" poster="assets/founders-intro-v2-poster.jpg" controls playsinline preload="metadata" aria-label="Meet Gorilla Rep: short intro video"></video></div></div>`;
 const pHero=(chip,h,lead,crumb,btns=true,extra='')=>`<section class="phero"><div class="wrap pv"><div>${crumb?`<a class="crumb" href="${crumb[0]}">&larr; ${crumb[1]}</a><br>`:''}<span class="chip">${chip}</span><h1>${h}</h1><p class="lead">${lead}</p>${VIDEO()}${btns?`<div class="act"><div class="cta"><a class="btn sun" href="#contact">Contact Us</a><a class="btn line" href="#case-studies">See our clients</a></div>${gSnip()}</div>`:gSnip()}${extra}</div><div class="vscroll pvs" aria-label="Client case studies"><div class="vcol"><div class="vtrack pv1"></div></div><div class="vcol"><div class="vtrack down pv2"></div></div></div></div></section>`;
 
 /* ---------- home ---------- */
