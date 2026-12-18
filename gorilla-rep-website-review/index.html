@@ -802,6 +802,8 @@ html,body{overflow-x:clip}
 .hv2 .vsnd{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:#228b22;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.4)}
 .hv2 .vsnd::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .hv2 .vsnd[hidden]{display:none}
+/* solar: reviews carousel under the form and calendar */
+.cpx .cprv{margin-top:48px}
 /* solar: calendar card matches the form's height (calendar scrolls inside) */
 @media(min-width:981px){.sol .cpx .cpage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sol .cpx .cpg2 .calcard{contain:size;position:static;display:flex;flex-direction:column}.sol .calcard .calwrap{flex:1;min-height:0}.sol .calcard .calwrap>.calendly-inline-widget,.sol .calcard .calwrap iframe{height:100%!important;min-height:0!important}}
 /* contact: lead form left, embedded calendar right (draft) */
@@ -1215,7 +1217,7 @@ const csPage=(n,c)=>{const cl=clients.find(x=>x[0]===n)||[n,'',''];const sv=c.sv
 const svcN=services.map(s=>s.n);
 const SOLAR=['Energy Systems Australia','Renewable Industries','Environmental Energy Services','TFA Solar','Omzen Electric + Solar'];
 const solarPage=d=>`<div class="sol">`+pHero(d.short,'Book <em>30+ more</em> solar and battery jobs every month',d.intro,['#industries','All industries'])+
- `<section class="band lite cpx"><div class="wrap"><div class="cpxh"><h2>Flick us a message <em>or book a chat.</em></h2></div><div class="cpage cpg2"><div class="cpl">${leadForm('c')}</div>${calEmbed()}</div></div></section>`+
+ `<section class="band lite cpx"><div class="wrap"><div class="cpxh"><h2>Flick us a message <em>or book a chat.</em></h2></div><div class="cpage cpg2"><div class="cpl">${leadForm('c')}</div>${calEmbed()}</div><div class="cprv">${rvRow(revs)}</div></div></section>`+
  `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>REAL EXAMPLES: SEE HOW WE HAVE HELPED SOLAR BUSINESSES LIKE YOURS GROW!</h2><p>Real results from solar and battery installers we work with.</p></div><a class="lnk" href="#case-studies">All case studies &rarr;</a></div>${casesGrid([...SOLAR,'CJD Roofing'].map(n=>clients.find(c=>c[0]===n)))}</div></section>`+
  `<section class="band rv"><div class="wrap in">${reviewsBlock()}</div></section>`+
  `<section class="band hproc hgrow"><div class="wrap"><div class="sec-h"><h2>How we grow ${d.n.toLowerCase()}</h2><p>Every service is planned around your trade, your suburbs and the jobs you want more of. One team runs it all.</p></div><ol class="hpl">${d.svc.map((x,i)=>{const sv=services.find(q=>q.id===['web-design','seo','google-ads','meta-ads','crm'][i]);return `<li class="hpi"><span class="hpn">0${i+1}</span><h3><a href="#${sv.id}">${sv.n}</a></h3><p>${x}.</p><a class="hpg" href="#${sv.id}">Explore ${sv.n} <span aria-hidden="true">&rarr;</span></a></li>`}).join('')}</ol><div class="hpc"><a class="btn ink" href="#contact">Start with a free audit</a></div></div></section>`+
