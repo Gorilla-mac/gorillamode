@@ -803,7 +803,8 @@ html,body{overflow-x:clip}
 .hv2 .vsnd[hidden]{display:none}
 /* contact: lead form left, embedded calendar right (draft) */
 .cpx .cpage{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
-.cpx form.lead-f{border:1px solid var(--border);box-shadow:0 4px 16px rgb(13 40 13/.07)!important}
+.cpx form.lead-f{border:2px solid var(--primary);box-shadow:0 24px 60px rgb(34 139 34/.22)!important}
+.cpx .cpl>.vid{margin-top:0;max-width:none}.cpx .cpg2 .cpxh h1{margin-top:0}
 .lead-f .opt{font-weight:400;color:var(--muted-fg)}
 .lead-f .fnote{grid-column:1/-1;font-size:14px;color:var(--muted-fg);margin:0}
 .lead-f .fnote a{color:var(--primary);font-weight:600}
@@ -1191,7 +1192,7 @@ const pages={
  'case-studies':()=>pHero('Case Studies','Real results from <em>real businesses.</em>','Solar installers, electricians and local service businesses, mostly across Australia, who trust us with their marketing.',null,false,`<div class="stats s3">${stats.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`)+
   `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>Our clients</h2><p>Click any client to see the full case study and the numbers behind it.</p></div></div>${casesGrid(vOrder())}</div></section>`+
   `<section class="band rv"><div class="wrap in">${reviewsBlock()}</div></section>`+ctaStrip('Want results like these?','Let’s talk about what we could do for your business.'),
- contact:()=>  `<section class="band lite cpx"><div class="wrap"><div class="cpage cpg2"><div class="cpl"><div class="cpxh"><span class="chip">Contact</span><h1>Let’s grow <em>your business.</em></h1><p>Call, email or book a call. We’ll come back with a free local marketing audit: where you rank, suburb by suburb, and what it would take to win more of the work you want.</p>${VIDEO()}</div>${leadForm('c')}</div>${calEmbed()}</div></div></section>`
+ contact:()=>  `<section class="band lite cpx"><div class="wrap"><div class="cpage cpg2"><div class="cpl"><div class="cpxh"><h1>Let’s grow <em>your business.</em></h1><p>Two ways to get started: send us your details and we’ll get back to you, or book a time with Mac in the calendar.</p></div>${leadForm('c')}${VIDEO()}</div>${calEmbed()}</div></div></section>`
 };
 const svcPage=d=>pHero(d.n,d.h,d.lead,['#services','All services'])+
  `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>Case studies</h2><p>Businesses we’ve helped grow, with the numbers to prove it.</p></div><a class="lnk" href="#case-studies">All case studies &rarr;</a></div>${casesGrid(vOrder().slice(0,3).concat([clients[4],clients[8],clients[3]]).slice(0,3))}</div></section>`+
