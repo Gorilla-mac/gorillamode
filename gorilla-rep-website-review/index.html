@@ -836,7 +836,6 @@ src="https://www.facebook.com/tr?id=529783617675727&ev=PageView&noscript=1"
 <!-- End Meta Pixel Code -->
 </head>
 <body>
-<div class="top" id="bb" role="region" aria-label="Announcement"><div class="in"><b>Free local marketing audit.</b><span class="hide">See where you rank, suburb by suburb.</span><a href="#contact">Book a call</a></div><button class="x" type="button" id="bbx" aria-label="Dismiss announcement">&times;</button></div>
 
 <div class="nw">
   <div class="nav">
@@ -1227,8 +1226,6 @@ const indPage=d=>d.id==='solar-installers'?solarPage(d):pHero(d.short,d.h,d.intr
  ctaStrip(`Ready to grow your ${d.short.toLowerCase()} business?`,'Get a free local marketing audit and a clear plan.');
 
 /* booking banner dismiss */
-try{if(localStorage.getItem('gr-bb-audit-1')==='1')$('bb').hidden=true}catch(e){}
-$('bbx').addEventListener('click',()=>{$('bb').hidden=true;try{localStorage.setItem('gr-bb-audit-1','1')}catch(e){}});
 
 /* ---------- router ---------- */
 const page=$('page'),home=$('home'),nav=$('mainnav');
