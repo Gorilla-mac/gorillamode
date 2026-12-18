@@ -802,6 +802,19 @@ html,body{overflow-x:clip}
 .hv2 .vsnd{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:#228b22;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.4)}
 .hv2 .vsnd::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .hv2 .vsnd[hidden]{display:none}
+/* solar landing page (#solar-leads) */
+body.lpm .nav .links,body.lpm .navcta .btn.sun,body.lpm .mbtn{display:none!important}
+.lp .lpnote{margin-top:14px;color:#cfd8cf;font-size:15px;font-weight:600}
+.lp .lpq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.lp .lpq blockquote{margin:0;padding:14px 16px;border:1px solid #ffffff1f;border-radius:var(--r-lg);background:#ffffff0d}
+.lp .lpq .rvst svg{width:14px;height:14px}.lp .lpq .rvst svg path{fill:#f5b301}
+.lp .lpq p{margin:6px 0 8px;color:#f2f2f2;font-size:14px;line-height:1.45}
+.lp .lpq cite{font-style:normal;font-size:12px;color:#a9b5a9}
+.lplogos{padding-block:28px!important}.lplogos p{text-align:center;font-weight:700;color:#545454;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 16px}
+.lpl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px 40px}.lpl img{height:44px;width:auto;border-radius:10px}
+.lp .lpnote2{font-weight:600;color:#1e7b1e;margin-top:10px}
+.lpbar{display:none}
+@media(max-width:760px){.lp .lpq{grid-template-columns:minmax(0,1fr)}.lpbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#0b0b0bf2;border-top:1px solid #ffffff1a}.lpbar .btn{width:100%;justify-content:center;padding-inline:8px}body.lpm{padding-bottom:72px}}
 /* solar: reviews carousel under the form and calendar */
 .cpx .cprv{margin-top:48px}
 /* solar: calendar card matches the form's height (calendar scrolls inside) */
@@ -1182,7 +1195,19 @@ $('hcontact').innerHTML=`<div class="cpxh"><h2>Flick us a message <em>or book a 
 bindLead('h');(()=>{const el=$('h-contact');if(!('IntersectionObserver' in window))return calInit();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();calInit()}},{rootMargin:'800px'});io.observe(el)})();
 
 /* ---------- pages ---------- */
+const lpSolar=()=>{const d=inds.find(x=>x.id==='solar-installers'),q=r=>r[3].split(/(?<=[.!])\s/)[0];
+ const logos=SOLAR.filter(n=>LOGO[n]).map(n=>`<img src="${LOGO[n]}" alt="${n}" loading="lazy">`).join('');
+ const proc=(document.querySelector('#h-process .hpl')||{}).outerHTML||'';
+ return `<div class="sol lp">`+pHero('Solar and battery installers','Book <em>30+ more</em> solar and battery jobs every month',d.intro+' Book a free 15-minute chat and we’ll show you how many jobs you’re missing in your area, suburb by suburb.',null,false,'<!--LPX-->').replace(VIDEO(),'').replace('<!--LPX-->',
+ `<div class="act"><a class="btn sun" href="#solar-leads" data-go="lpf">Get my free solar lead audit</a></div><p class="lpnote">No lock-in contracts. No pitch deck. Just a 15-minute chat.</p>${VIDEO()}<div class="lpq">${revs.slice(0,2).map(r=>`<blockquote><div class="rvst">${star.repeat(5)}</div><p>“${q(r)}”</p><cite>${r[1]}, ${r[2]}</cite></blockquote>`).join('')}</div>`)+
+ `<section class="band lite lplogos"><div class="wrap"><p>Trusted by solar and battery installers in NSW, VIC and SA</p><div class="lpl">${logos}</div></div></section>`+
+ `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>Real results for solar businesses like yours</h2><p>More calls, more quotes and more installs from Google.</p></div></div>${casesGrid([...SOLAR,'CJD Roofing'].map(n=>clients.find(c=>c[0]===n)))}</div></section>`+
+ `<section class="band rv"><div class="wrap in">${reviewsBlock()}</div></section>`+
+ (proc?`<section class="band hproc"><div class="wrap"><div class="sec-h"><h2>How it works</h2><p>You deal with the owners the whole way through.</p></div>${proc}</div></section>`:'')+
+ `<section class="band lite cpx" id="lpf"><div class="wrap"><div class="cpxh"><h2>Flick us a message <em>or book a chat.</em></h2><p class="lpnote2">No lock-in contracts. No pitch deck. Just a 15-minute chat.</p></div><div class="cpage cpg2"><div class="cpl">${leadForm('c')}</div>${calEmbed()}</div><div class="cprv">${rvRow(revs)}</div></div></section>`+
+ `<div class="lpbar"><a class="btn line" href="tel:+61461290489">Call 0461 290 489</a><a class="btn sun" href="#solar-leads" data-go="lpf">Book a chat</a></div></div>`};
 const pages={
+ 'solar-leads':lpSolar,
  about:()=>pHero('About Gorilla Rep','A hands-on team for <em>solar and trades.</em>','We’re a small digital marketing team that works only with Australian solar installers and trades businesses. You deal with us directly, and we treat your growth like our own.')+
   `<section class="band about"><div class="wrap"><div class="ab">${aboutBlock('page')}</div></div></section>`+
   homeRow('h-process')+homeRow('h-services')+
@@ -1253,8 +1278,10 @@ const route=()=>{const h=decodeURIComponent(location.hash.slice(1));
   else{const d=inds.find(x=>x.id===h);if(d){html=indPage(d);key='industries'}else{const e=Object.entries(CS).find(([,c])=>c.id===h);if(e){html=csPage(e[0],e[1]);key='case-studies'}}}}
  if(html){page.innerHTML=html;page.querySelectorAll('.pkw').forEach(r=>painShow(r,0));const sf=page.querySelector('.sol')?(c=>SOLAR.includes(c[0])):(()=>true);page.querySelectorAll('.pv1').forEach(e=>fillV(e,vOrder().filter((_,k)=>k%2===0).filter(sf)));page.querySelectorAll('.pv2').forEach(e=>fillV(e,vOrder().filter((_,k)=>k%2===1).filter(sf)));page.hidden=false;home.hidden=true;bindForm('c');bindLead('c');calInit();window.scrollTo(0,0)}
  else{page.hidden=true;home.hidden=false;key='home';if(h&&h!=='home'){const t=document.getElementById(h);if(t)t.scrollIntoView()}else window.scrollTo(0,0)}
- nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));vids();};
+ document.body.classList.toggle('lpm',h==='solar-leads');nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.r===key));vids();};
 const vids=()=>document.querySelectorAll('.hv2 video').forEach(v=>{const b=v.parentNode.querySelector('.vsnd');if(!v.dataset.b){v.dataset.b=1;v.addEventListener('volumechange',()=>{if(b)b.hidden=!v.muted});if(b)b.addEventListener('click',()=>{v.muted=false;v.currentTime=0;v.play().catch(()=>{})})}if(v.closest('[hidden]'))v.pause();else{v.play().catch(()=>{})}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;const t=document.getElementById(a.dataset.go);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}});
+window.addEventListener('message',e=>{if(e.origin==='https://calendly.com'&&e.data&&e.data.event==='calendly.event_scheduled'&&window.fbq)fbq('track','Lead',{content_name:'Calendly booking'})});
 window.addEventListener('hashchange',route);route();
 }
 </script>
