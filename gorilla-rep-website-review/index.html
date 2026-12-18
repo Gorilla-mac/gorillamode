@@ -809,6 +809,8 @@ html,body{overflow-x:clip}
 .lead-f .fnote a{color:var(--primary);font-weight:600}
 .calcard .calwrap{width:100%;min-width:280px;min-height:700px;border-radius:12px;overflow:hidden;background:#fff}
 .calcard .calwrap .calendly-inline-widget,.calcard .calwrap iframe{width:100%;border:0}
+.cpx .cpl{display:grid;gap:28px;min-width:0}.cpx .cpg2 .cpxh{margin-bottom:0}
+@media(min-width:981px){.cpx .cpg2 .calcard{position:sticky;top:96px}}
 @media(max-width:980px){.cpx .cpage{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.lead-f{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero.ha h1{font-size:clamp(32px,9.7vw,44px)}}
@@ -1131,7 +1133,7 @@ const bindLead=p=>{const f=$(p+'lead');if(!f)return;f.addEventListener('submit',
  .catch(()=>{$(p+'lerr').textContent='Sorry, that didn’t send. Please call 0461 290 489 or email Mac@gorillarep.com.au.'})
  .finally(()=>{if(b){b.disabled=false;b.textContent=b.dataset.t}})})};
 const calEmbed=()=>`<div class="bookcard calcard"><h3>Book a free local marketing audit</h3><p class="lead">Pick a time that suits you and Mac will walk you through where you rank on Google, suburb by suburb.</p><div class="calwrap"></div><p class="calalt">Calendar not loading? <a href="${CAL}" target="_blank" rel="noopener">Book a call with Mac</a></p></div>`;
-let calJs;const calInit=()=>document.querySelectorAll('.calwrap:not([data-i])').forEach(el=>{el.dataset.i=1;const url=CAL+'?hide_gdpr_banner=1&hide_event_type_details=1&background_color=ffffff&primary_color=228b22';
+let calJs;const calInit=()=>document.querySelectorAll('.calwrap:not([data-i])').forEach(el=>{el.dataset.i=1;const url=CAL+'?hide_gdpr_banner=1&background_color=ffffff&primary_color=228b22';
  calJs=calJs||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
  calJs.then(()=>Calendly.initInlineWidget({url,parentElement:el,resize:true})).catch(()=>{el.innerHTML=`<iframe class="calframe" src="${url}&embed_type=Inline" title="Book a call with Mac" loading="lazy"></iframe>`})});
 const bindForm=p=>{const f=$(p+'form');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const nm=$(p+'fn').value.trim(),em=$(p+'fe').value.trim();
@@ -1189,7 +1191,7 @@ const pages={
  'case-studies':()=>pHero('Case Studies','Real results from <em>real businesses.</em>','Solar installers, electricians and local service businesses, mostly across Australia, who trust us with their marketing.',null,false,`<div class="stats s3">${stats.map(([b,t])=>`<div><b>${b}</b><span>${t}</span></div>`).join('')}</div>`)+
   `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>Our clients</h2><p>Click any client to see the full case study and the numbers behind it.</p></div></div>${casesGrid(vOrder())}</div></section>`+
   `<section class="band rv"><div class="wrap in">${reviewsBlock()}</div></section>`+ctaStrip('Want results like these?','Let’s talk about what we could do for your business.'),
- contact:()=>  `<section class="band lite cpx"><div class="wrap"><div class="cpxh"><span class="chip">Contact</span><h1>Let’s grow <em>your business.</em></h1><p>Call, email or book a call. We’ll come back with a free local marketing audit: where you rank, suburb by suburb, and what it would take to win more of the work you want.</p>${VIDEO()}</div><div class="cpage">${leadForm('c')}${calEmbed()}</div></div></section>`
+ contact:()=>  `<section class="band lite cpx"><div class="wrap"><div class="cpage cpg2"><div class="cpl"><div class="cpxh"><span class="chip">Contact</span><h1>Let’s grow <em>your business.</em></h1><p>Call, email or book a call. We’ll come back with a free local marketing audit: where you rank, suburb by suburb, and what it would take to win more of the work you want.</p>${VIDEO()}</div>${leadForm('c')}</div>${calEmbed()}</div></div></section>`
 };
 const svcPage=d=>pHero(d.n,d.h,d.lead,['#services','All services'])+
  `<section class="band cases"><div class="wrap"><div class="row-h"><div><h2>Case studies</h2><p>Businesses we’ve helped grow, with the numbers to prove it.</p></div><a class="lnk" href="#case-studies">All case studies &rarr;</a></div>${casesGrid(vOrder().slice(0,3).concat([clients[4],clients[8],clients[3]]).slice(0,3))}</div></section>`+
