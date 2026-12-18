@@ -802,8 +802,8 @@ html,body{overflow-x:clip}
 .hv2 .vsnd{position:absolute;top:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:0;border-radius:999px;background:#228b22;color:#fff;font:700 13px Montserrat,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgb(0 0 0/.4)}
 .hv2 .vsnd::before{content:"";width:0;height:0;border-left:8px solid #fff;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .hv2 .vsnd[hidden]{display:none}
-/* solar: form and calendar same size */
-@media(min-width:981px){.sol .cpx .cpage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sol .cpx .cpl{display:flex;flex-direction:column}.sol .cpx .cpl>form.lead-f{flex:1;grid-template-rows:repeat(6,auto) 1fr}.sol .cpx .lead-f>.err,.sol .cpx .lead-f>button{align-self:end}.sol .cpx .cpg2 .calcard{position:static}}
+/* solar: calendar card matches the form's height (calendar scrolls inside) */
+@media(min-width:981px){.sol .cpx .cpage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.sol .cpx .cpg2 .calcard{contain:size;position:static;display:flex;flex-direction:column}.sol .calcard .calwrap{flex:1;min-height:0}.sol .calcard .calwrap>.calendly-inline-widget,.sol .calcard .calwrap iframe{height:100%!important;min-height:0!important}}
 /* contact: lead form left, embedded calendar right (draft) */
 .cpx .cpage{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}
 .cpx form.lead-f{border:2px solid var(--primary);box-shadow:0 24px 60px rgb(34 139 34/.22)!important}
@@ -1139,7 +1139,7 @@ const bindLead=p=>{const f=$(p+'lead');if(!f)return;f.addEventListener('submit',
 const calEmbed=()=>`<div class="bookcard calcard"><h3>Get a free strategy with Mac</h3><p class="lead">Let’s take a look at where you’re currently sitting and what it’s going to take to get you where you want to be.</p><div class="calwrap"></div><p class="calalt">Calendar not loading? <a href="${CAL}" target="_blank" rel="noopener">Book a call with Mac</a></p></div>`;
 let calJs;const calInit=()=>document.querySelectorAll('.calwrap:not([data-i])').forEach(el=>{el.dataset.i=1;const url=CAL+'?hide_gdpr_banner=1&background_color=ffffff&primary_color=228b22';
  calJs=calJs||new Promise((ok,no)=>{const sc=document.createElement('script');sc.src='https://assets.calendly.com/assets/external/widget.js';sc.async=true;sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)});
- calJs.then(()=>Calendly.initInlineWidget({url,parentElement:el,resize:true})).catch(()=>{el.innerHTML=`<iframe class="calframe" src="${url}&embed_type=Inline" title="Book a call with Mac" loading="lazy"></iframe>`})});
+ const fit=!!el.closest('.sol')&&matchMedia('(min-width:981px)').matches;calJs.then(()=>Calendly.initInlineWidget({url,parentElement:el,resize:!fit})).catch(()=>{el.innerHTML=`<iframe class="calframe" src="${url}&embed_type=Inline" title="Book a call with Mac" loading="lazy"></iframe>`})});
 const bindForm=p=>{const f=$(p+'form');if(!f)return;f.addEventListener('submit',e=>{e.preventDefault();const nm=$(p+'fn').value.trim(),em=$(p+'fe').value.trim();
  if(!nm||!/^\S+@\S+\.\S+$/.test(em)){$(p+'err').textContent='Please add your name and a valid email so we can get back to you.';$(p+'ok').classList.remove('show');return}
  $(p+'err').textContent='';$(p+'ok').textContent=`Thanks ${nm}. This is a preview, so nothing was sent. Once the site is live, this form will go straight to your inbox or CRM.`;$(p+'ok').classList.add('show')})};
