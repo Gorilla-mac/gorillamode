@@ -760,8 +760,9 @@ html,body{overflow-x:clip}
 .bookcard{background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:var(--r-lg);padding:clamp(20px,3vw,32px);display:grid;gap:14px;justify-items:start;box-shadow:0 4px 16px rgb(13 40 13/.07)}.cpx .bookcard{border:2px solid var(--primary);box-shadow:0 24px 60px rgb(34 139 34/.22)}.bookcard h3{margin:0}.bookcard .lead{margin:0}.bookcard{justify-items:stretch}.calframe{width:100%;min-width:280px;height:700px;border:0;border-radius:12px;background:#fff}.calalt{margin:0;font-size:.9em}.calalt a{color:var(--primary);font-weight:600}
 /* solar page: contact heading and process-style services row, in the site green */
 .sol .cpxh{max-width:none}
-.sol .cpxh h2{font-size:clamp(32px,4vw,46px);line-height:1.02;margin-top:14px;color:#0d0d0d}
-.sol .cpxh h2 em{font-style:normal;color:#1e7b1e}
+#h-contact .cpxh{max-width:none}
+.cpx .cpxh h2,.sol .cpxh h2{font-size:clamp(32px,4vw,46px);line-height:1.02;margin-top:14px;color:#0d0d0d}
+.cpx .cpxh h2 em,.sol .cpxh h2 em{font-style:normal;color:#1e7b1e}
 .sol .hpi{display:flex;flex-direction:column}
 .sol .hpi h3 a{color:#fff;text-decoration:none}.sol .hpi h3 a:hover{color:#3cc13c}
 .sol .hpg{margin-top:auto;padding-top:14px;font-weight:600;font-size:14px;color:#3cc13c;text-decoration:none}
@@ -924,7 +925,7 @@ src="https://www.facebook.com/tr?id=529783617675727&ev=PageView&noscript=1"
 </section>
 
 
-<section class="band ctaB" id="h-contact"><div class="wrap ct" id="hcontact"></div></section>
+<section class="band lite cpx" id="h-contact"><div class="wrap" id="hcontact"></div></section>
 </main>
 
 <section class="band faq" id="faq" aria-labelledby="faq-h"><div class="wrap fqw"><div><span class="chip">FAQ</span><h2 id="faq-h">Frequently asked questions</h2><p class="fqp">Still wondering if we’re the right fit? Here are the questions we get asked most.</p><a class="btn sun" href="#contact">Contact Us</a></div><div class="fql"><details class="fq" open><summary><span>Will this work for me?</span><i aria-hidden="true"></i></summary><div class="fqa"><p>We wouldn’t work with you if we thought it wasn’t suitable. We are quite specific on who we take on for this reason.</p></div></details><details class="fq"><summary><span>How is this different?</span><i aria-hidden="true"></i></summary><div class="fqa"><p>We don’t offer copy-paste packages or throw you into ads just to chase clicks. Our focus is helping you become the obvious choice in your local area, only for the jobs that you want. That means we build a system around your reputation and visibility that filters out the price-shoppers and gets the right customers calling you.</p><p>We’ve been on site ourselves, so we know the grind of quoting, managing crews and keeping jobs moving. Everything we do is designed to make that easier, sharper and more profitable.</p><p>You’ll struggle to find anyone else who cares as much about your results as we do. If something’s not working, we will find out why and change the strategy until it does.</p></div></details><details class="fq"><summary><span>Will I be palmed off to a co-ordinator from overseas?</span><i aria-hidden="true"></i></summary><div class="fqa"><p>No. You will work with the owners directly, and you’re able to contact us at any time through WhatsApp and email. No corporate layers or ‘kind regards’ emails here.</p></div></details><details class="fq"><summary><span>What types of trades do you work with?</span><i aria-hidden="true"></i></summary><div class="fqa"><p>We work with roofers, solar installers, landscapers, car detailers and several other home services. If you’re a trade business looking to stand out in your local community, let’s chat. The main criteria is that you do good, honest work that deserves the reputation that we help you build.</p></div></details></div></div></section>
@@ -1174,8 +1175,8 @@ $('hsvc').innerHTML=services.map(svcBento).join('');$('hsvc').className='bento';
 $('h-who').querySelector('.wrap').innerHTML=whoBlock('Industries we help','We work only with solar and trades businesses, so we already know how your customers search, compare and buy. Pick your industry to see how we\u2019d grow yours.');
 $('habout').innerHTML=aboutBlock(true);
 $('hrev').innerHTML=reviewsBlock();
-$('hcontact').innerHTML=`<div><h2>Let's grow your business.</h2><p class="sub">Get a free local marketing audit: a map of exactly where you rank, suburb by suburb, against every competitor, and what it would take to win more of the work you want.</p><p class="sub" style="font-weight:700;margin-top:12px">No pitch deck. No lock-in.</p>${waysBlock()}</div>${formHTML('h')}`;
-bindForm('h');
+$('hcontact').innerHTML=`<div class="cpxh"><h2>Flick us a message <em>or book a chat.</em></h2></div><div class="cpage cpg2"><div class="cpl">${leadForm('h')}</div>${calEmbed()}</div>`;
+bindLead('h');(()=>{const el=$('h-contact');if(!('IntersectionObserver' in window))return calInit();const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){io.disconnect();calInit()}},{rootMargin:'800px'});io.observe(el)})();
 
 /* ---------- pages ---------- */
 const pages={
